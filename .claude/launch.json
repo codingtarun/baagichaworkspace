@@ -4,6 +4,12 @@
     {
       "name": "baagicha-php",
       "url": "http://localhost:8000"
+    },
+    {
+      "name": "baagicha-php-localhost",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["-S", "127.0.0.1:8002", "-t", "baagicha_php/public"],
+      "port": 8002
     }
   ]
 }
