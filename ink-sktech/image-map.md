@@ -60,9 +60,11 @@ All 19 prompts have an image; the login scene has two versions (12a, 12b).
 
 ## Website copies (`web/` folder)
 
-The originals above are kept untouched. `web/convert.py` makes the website copies in `web/`: WebP, quality 70
-(the same to the eye as 80 on this line art, checked zoomed in), the cream shifted to the site's exact `#F5F0E8`,
-never enlarged. Run it again after replacing an original: `python ink-sktech/web/convert.py`.
+The originals above are kept untouched. `web/convert.py` makes the website copies in `web/` and copies them to
+`baagicha_php/public/images/ink/`: WebP, never enlarged, and since 2026-11-29 (the Teal Valley look) **the drawing
+alone**: the cream paper transparent, the lines the site's teal `#00695C` (how dark a line was = how solid it is), so a
+sketch sits on white cards and the mint page without a box. Run it again after replacing an original:
+`python ink-sktech/web/convert.py`.
 
 Each image comes in a few widths, named `<web name>-<width>.webp`; the page lists them in `srcset` so each screen
 downloads only the one it needs.
