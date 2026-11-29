@@ -13,7 +13,7 @@ rewrite it.
 | `baagicha_mobile/` | Expo SDK 57 · React Native · TypeScript · Expo Router | **The new mobile app**, a pure API client (own repo; run guide: `baagicha_mobile/RUN-ON-ANDROID.md`) |
 | `old_apps/web_baagicha/` | Laravel 12 | Old app (live DB `baagicha`). **Reference only**, don't build on it |
 | `old_apps/baagichaApp/` | React Native 0.85 | Old mobile app. **Reference only** |
-| `BaagvaaniBrain/` | Python + Markdown | Content and marketing pipeline (git submodule) |
+| `old_apps/BaagvaaniBrain/` | Python + Markdown | Content and marketing pipeline (own repo). Blogs from a `.docx`: the `harvest` skill in `.claude/skills/harvest/` |
 
 **Backend rules live in [`baagicha_php/CLAUDE.md`](baagicha_php/CLAUDE.md)** and the level-by-level plan in
 [`baagicha_php/docs/roadmap.md`](baagicha_php/docs/roadmap.md). Tarun is learning PHP as a fresher: he types, Claude guides.
