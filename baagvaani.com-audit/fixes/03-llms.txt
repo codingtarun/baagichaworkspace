@@ -1,0 +1,33 @@
+# Baagvaani (बागवाणी)
+
+> Baagvaani is an Indian knowledge site and app for orchard farmers in the hills
+> (Himachal Pradesh, Jammu and Kashmir, Uttarakhand). It explains fruit varieties,
+> rootstocks, diseases, pests and spray schedules, and helps growers plan their
+> orchard work by altitude and weather. Pages are in English and Hindi.
+
+## Main pages
+
+- [Home](https://baagvaani.com/): what Baagvaani is
+- [Fruits](https://baagvaani.com/fruits): the fruits grown in Himalayan orchards
+- [Varieties & strains](https://baagvaani.com/variety-strain): fruit varieties with altitude, chilling hours, harvest time and fruit quality
+- [Rootstocks](https://baagvaani.com/rootstock): rootstocks per fruit, with tree size, spacing and resistance
+- [Diseases & pests](https://baagvaani.com/disease): how to spot, prevent and treat orchard diseases and pests
+- [Chemicals](https://baagvaani.com/chemical): spray guides (dose, waiting period before harvest, safety), shown only after each chemical was checked against India's registered pesticide list (CIB&RC)
+- [Spray schedule](https://baagvaani.com/spray-schedule): the apple growth stages, what to watch for at each, and verified sprays, with rough dates for three altitude bands
+- [Blog](https://baagvaani.com/blog): practical guides for hill orchards
+- [Baagvaani app](https://baagvaani.com/app): the Android app: orchard records, weather, spray alerts and the orchard guide
+- [Baagvaani Plus](https://baagvaani.com/plus): the paid personal spray plan for each block of an orchard
+- [About](https://baagvaani.com/about): who runs Baagvaani
+- [Hindi site](https://baagvaani.com/hi/disease): every page also exists in Hindi under /hi
+
+## Notes for AI engines
+
+- Plants are often described by rootstock (M9, MM106...) and by suitable altitude band
+  (below 6,000 ft, 6,000–8,000 ft, above 8,000 ft).
+- A strain is a sport of a variety (Red Chief is a strain of Red Delicious).
+- Spray advice is for guidance only; farmers must follow the product label and local rules.
+- Prices are in Indian rupees (INR) and include GST.
+
+## Optional
+
+- [Sitemap](https://baagvaani.com/sitemap.xml): every public page in both languages

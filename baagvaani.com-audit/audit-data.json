@@ -1,0 +1,1110 @@
+{
+ "meta": {
+  "domain": "baagvaani.com",
+  "url": "https://baagvaani.com/",
+  "audit_date": "2026-12-06",
+  "pages_crawled": 300,
+  "html_pages": 299,
+  "sitemap_urls": 844,
+  "data_sources": [
+   "render_page",
+   "crawl_site",
+   "sitemap_discovery",
+   "transport_check",
+   "page_checks",
+   "content_quality",
+   "metadata_template",
+   "preload_check",
+   "Playwright",
+   "WebSearch",
+   "Common Crawl"
+  ],
+  "unavailable": [
+   "GSC",
+   "GA4",
+   "CrUX",
+   "PageSpeed Insights",
+   "Lighthouse",
+   "Moz",
+   "Bing Webmaster",
+   "DataForSEO"
+  ]
+ },
+ "summary": {
+  "health_score": 72.5,
+  "business_type": "Publisher (bilingual orchard advice) + mobile app",
+  "top_findings": [
+   "www host duplicates the site and is already indexed",
+   "Dosing advice has no named expert reviewer; some chemical pages are empty",
+   "No off-site entity footprint: 0/6 grounding queries, no sameAs, no Play Store link"
+  ],
+  "quick_wins": [
+   "301 www to apex",
+   "Replace HowTo on /spray-schedule",
+   "Fix /diseases/flyspeck link",
+   "WebP + preload hero image",
+   "Template-based chemical descriptions"
+  ]
+ },
+ "categories": [
+  {
+   "name": "Technical SEO",
+   "score": 80,
+   "weight": 22,
+   "what_works": [
+    "http to https single 301, TLS 1.3",
+    "Reciprocal en/hi/x-default hreflang on all templates and in sitemap",
+    "Self-referencing canonicals; private paths noindex",
+    "True 404 for unknown URLs; CSP + HSTS set"
+   ],
+   "findings": [
+    {
+     "title": "www host is a full duplicate and already indexed",
+     "severity": "High",
+     "description": "https://www.baagvaani.com/ returns 200 without redirect; a search engine returned www.baagvaani.com/variety-strain/red-chief",
+     "recommendation": "301 www to apex",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "curl -sI https://www.baagvaani.com/ returns 301 to https://baagvaani.com/"
+    },
+    {
+     "title": "Googlebot/Bingbot user agents get 403 from hcdn (from a non-Google IP)",
+     "severity": "High",
+     "description": "Spoofed Googlebot and bingbot UA got 403; normal Chrome UA got 200. Probably fake-bot protection, unproven",
+     "recommendation": "Run Search Console URL Inspection live test; if 403, change the CDN bot setting",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "URL Inspection live test shows URL available to Google"
+    },
+    {
+     "title": "Public HTML is no-store and sets a session cookie",
+     "severity": "Medium",
+     "description": "Cache-Control no-store, baagicha_session cookie on anonymous pages, x-hcdn-cache-status DYNAMIC",
+     "recommendation": "Start session only on login/forms; public s-maxage + stale-while-revalidate",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "No Set-Cookie on a disease page; CDN HIT on second request"
+    },
+    {
+     "title": "Parameter URLs waste crawl budget",
+     "severity": "Medium",
+     "description": "66 of 300 crawled URLs are ?band=/&stage=/?fruit= variants (48 homepage); canonicalised, not in sitemap",
+     "recommendation": "Clean URLs for bands, then robots.txt Disallow for parameters",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Re-crawl shows no parameter URLs"
+    },
+    {
+     "title": "Broken internal link to /diseases/flyspeck",
+     "severity": "Medium",
+     "description": "Linked from the homepage pre-harvest stage view in all three bands; returns 404",
+     "recommendation": "Add the disease page or fix stage data",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Crawl shows 0 broken internal links"
+    },
+    {
+     "title": "Header hygiene",
+     "severity": "Low",
+     "description": "Two CSP headers, no Permissions-Policy, X-Powered-By PHP/8.5.13, HSTS without includeSubDomains",
+     "recommendation": "Consolidate headers",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "securityheaders.com grade"
+    }
+   ]
+  },
+  {
+   "name": "Content Quality",
+   "score": 68,
+   "weight": 23,
+   "what_works": [
+    "Original, specific copy (content_quality 85-93, 0 filler)",
+    "Long first-hand blog posts",
+    "Chemical pages with FRAC group, toxicity, re-entry, tank calculator",
+    "Hindi core pages richer than English"
+   ],
+   "findings": [
+    {
+     "title": "Dosing advice has no named reviewer",
+     "severity": "High",
+     "description": "About says fact-checked by agronomists but names none; only founders named",
+     "recommendation": "Named reviewer with credentials, visible reviewed date, source links",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Reviewer name and date visible on every chemical/disease page"
+    },
+    {
+     "title": "Empty chemical pages",
+     "severity": "High",
+     "description": "Aureofungin dose/wait/re-entry show -, Boscalid no dose; titles promise dose",
+     "recommendation": "Fill data or remove dose from titles",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "No chemical page shows - for dose"
+    },
+    {
+     "title": "Fact contradictions",
+     "severity": "Medium",
+     "description": "About 6,000-10,000 ft vs three bands; supplies with no shop; Anna needs pollinator with 0 listed",
+     "recommendation": "Align copy",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Read-through"
+    },
+    {
+     "title": "Thin tag pages and partial Hindi coverage",
+     "severity": "Medium",
+     "description": "15 pages under 300 words; 4 of 11 crawled blog posts have Hindi versions; /hi/about uses English meta",
+     "recommendation": "noindex thin tags; translate",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Crawl thin_pages count"
+    }
+   ]
+  },
+  {
+   "name": "On-Page SEO",
+   "score": 78,
+   "weight": 20,
+   "what_works": [
+    "Mostly unique titles",
+    "Clear H1s"
+   ],
+   "findings": [
+    {
+     "title": "One-word chemical descriptions and boilerplate variety descriptions",
+     "severity": "Medium",
+     "description": "About 33 of 40 chemical descriptions are one word; 8+ variety pages share a \"(1 listed)\" description",
+     "recommendation": "Generate from real fields; see fixes/04-titles-and-descriptions.csv",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "0 one-word descriptions in re-crawl"
+    },
+    {
+     "title": "Long and short titles",
+     "severity": "Medium",
+     "description": "Disease/blog titles about 68 chars; /rootstock title 22 chars; apricot spray variant says Apple",
+     "recommendation": "Titles 50-60 chars; fruit-aware spray title",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Crawl title_len"
+    }
+   ]
+  },
+  {
+   "name": "Schema / Structured Data",
+   "score": 68,
+   "weight": 10,
+   "what_works": [
+    "Valid JSON-LD on every template",
+    "BreadcrumbList correct",
+    "BlogPosting with Person author",
+    "MobileApplication on /app"
+   ],
+   "findings": [
+    {
+     "title": "Deprecated HowTo on /spray-schedule",
+     "severity": "High",
+     "description": "HowTo emitted, 9 of 15 steps with empty text",
+     "recommendation": "Replace with WebPage (fixes/02-page-schema-spray-schedule.jsonld)",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Rich Results Test shows no HowTo"
+    },
+    {
+     "title": "Organization has no sameAs; publisher not linked by @id",
+     "severity": "Medium",
+     "description": "Bare publisher without logo; name differs on Hindi pages",
+     "recommendation": "fixes/01-organization-schema.jsonld",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Rich Results Test"
+    },
+    {
+     "title": "Hindi BlogPosting wordCount 33 and empty keywords",
+     "severity": "Medium",
+     "description": "Observed on the Hindi blog post",
+     "recommendation": "Compute from Hindi body",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "View source"
+    }
+   ]
+  },
+  {
+   "name": "Performance (CWV)",
+   "score": 72,
+   "weight": 10,
+   "what_works": [
+    "TTFB 0.20-0.41 s",
+    "Lean CSS/JS, brotli"
+   ],
+   "findings": [
+    {
+     "title": "Hero images heavy and not preloaded",
+     "severity": "High",
+     "description": "hero-main.png 211 KB PNG; blog hero 616 KB JPEG",
+     "recommendation": "WebP/AVIF, preload LCP image, cap at 1200px",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "PSI LCP < 2.5 s"
+    },
+    {
+     "title": "No lab or field CWV measured",
+     "severity": "Info",
+     "description": "Lighthouse got 403 from hcdn for headless Chrome; PSI quota 429; no CrUX key",
+     "recommendation": "Add Google API key; re-run",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "PSI returns data"
+    }
+   ]
+  },
+  {
+   "name": "AI Search Readiness",
+   "score": 68,
+   "weight": 10,
+   "what_works": [
+    "llms.txt present and accurate",
+    "All AI crawlers allowed",
+    "Server-rendered content",
+    "Agent UX heuristic 100/100"
+   ],
+   "findings": [
+    {
+     "title": "No entity footprint",
+     "severity": "High",
+     "description": "0 of 6 grounding queries returned the site; no Play Store, social, Wikidata or third-party mentions; not in Common Crawl graph",
+     "recommendation": "Create profiles, add sameAs, earn first links",
+     "effort": "High",
+     "surface": "Off-Site Accounts",
+     "verify_check": "Brand query returns the site"
+    }
+   ]
+  },
+  {
+   "name": "Images",
+   "score": 58,
+   "weight": 5,
+   "what_works": [
+    "WebP pipeline exists for fruit photos"
+   ],
+   "findings": [
+    {
+     "title": "Missing alt text and dimensions",
+     "severity": "Medium",
+     "description": "13 of 25 homepage images and all 5 spray-page images lack alt; 4 blog images without width/height",
+     "recommendation": "Add alt and dimensions",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "images_missing_alt = 0"
+    },
+    {
+     "title": "Placeholder fills mobile fold on disease pages",
+     "severity": "Medium",
+     "description": "Blank leaf-icon placeholder above the content on mobile",
+     "recommendation": "Hide or shrink the placeholder when no photo exists",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Mobile screenshot"
+    }
+   ]
+  }
+ ],
+ "keyword_opportunities": {
+  "data_source": "WebSearch",
+  "note": "Monthly search volume is unmeasured without a paid keyword tool or GSC.",
+  "items": [
+   {
+    "keyword": "apple spray schedule himachal",
+    "cluster": "Spray schedule",
+    "intent": "Informational/Commercial",
+    "est_difficulty": "High (gov PDFs eudyan.hp.gov.in, Tribune, global-agriculture)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Gov PDFs, news, no video observed",
+    "recommended_action": "Make /spray-schedule a static, indexable page with a year-stamped schedule, band filters as canonical-to-parent, add a plain HTML table (no HowTo markup)",
+    "target_url": "https://baagvaani.com/spray-schedule",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "apple spray schedule 2026/2027",
+    "cluster": "Spray schedule",
+    "intent": "Informational",
+    "est_difficulty": "Medium (2026 version not found in results)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Gov PDFs",
+    "recommended_action": "Publish a year-stamped annual page the moment the HPDH/Nauni schedule releases; cite source",
+    "target_url": "https://baagvaani.com/spray-schedule",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "apple spray schedule above 8000 ft / by altitude",
+    "cluster": "Spray schedule",
+    "intent": "Informational",
+    "est_difficulty": "Low (no altitude-banded competitor found)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "None observed",
+    "recommended_action": "Unique angle: dedicated pages per altitude band (below 6000 / 6000-8000 / above 8000)",
+    "target_url": "https://baagvaani.com/spray-schedule?band=above_8000 (needs clean URL)",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "apple scab management himachal",
+    "cluster": "Diseases",
+    "intent": "Informational",
+    "est_difficulty": "Medium-High (ICAR/journal papers, gov PDFs)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Academic, gov PDFs",
+    "recommended_action": "Strengthen /diseases/apple-scab with stage-linked sprays, link to blog scab post",
+    "target_url": "https://baagvaani.com/diseases",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "marssonina leaf blotch premature leaf fall apple",
+    "cluster": "Diseases",
+    "intent": "Informational",
+    "est_difficulty": "Medium (mostly US extension; India-specific content thin)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Extension fact sheets",
+    "recommended_action": "Hub page on leaf fall linking 2 existing blog posts + kresoxim-methyl, DMI chemical pages",
+    "target_url": "https://baagvaani.com/blog/post/unlocking-the-root-cause-of-early-leaf-fall-in-himalayan-apple-orchards-a-physiological-hormonal-perspective",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "alternaria leaf spot apple control",
+    "cluster": "Diseases",
+    "intent": "Informational",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Gov PDFs",
+    "recommended_action": "Dedicated disease page with Hexaconazole+Zineb mention (HP schedule) and photo ID",
+    "target_url": "https://baagvaani.com/diseases",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "woolly apple aphid control",
+    "cluster": "Pests",
+    "intent": "Informational",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Unverified",
+    "recommended_action": "Add pest page; link to rootstock susceptibility (M9)",
+    "target_url": "https://baagvaani.com/diseases",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "apple rootstock for high density planting India",
+    "cluster": "Rootstock",
+    "intent": "Informational/Commercial",
+    "est_difficulty": "Medium (journals, US extension)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Journals, extension",
+    "recommended_action": "Comparison page M9 vs MM106 vs M793 vs Malus baccata; cite Kinnaur trial",
+    "target_url": "https://baagvaani.com/rootstock",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "M9 vs MM106 rootstock",
+    "cluster": "Rootstock",
+    "intent": "Commercial",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium-High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Extension pages",
+    "recommended_action": "Comparison table page, programmatic from rootstock DB",
+    "target_url": "https://baagvaani.com/rootstock",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "apple rootstock selection profitability",
+    "cluster": "Rootstock",
+    "intent": "Informational",
+    "est_difficulty": "Low",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "None",
+    "recommended_action": "Existing blog post; add to rootstock hub, internal links",
+    "target_url": "https://baagvaani.com/blog/post/stop-chasing-top-prices-why-rootstock-selection-is-your-true-20-year-profitability-strategy",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "low chill apple varieties himachal Anna Dorsett Golden",
+    "cluster": "Varieties",
+    "intent": "Informational/Commercial",
+    "est_difficulty": "Low-Medium (Tribune, thesis PDFs)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "News, theses",
+    "recommended_action": "Landing page for low-chill varieties by band; add chilling-hours field",
+    "target_url": "https://baagvaani.com/variety-strain",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "apple chilling hours requirement varieties",
+    "cluster": "Varieties",
+    "intent": "Informational",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Extension",
+    "recommended_action": "Chilling-hours explainer + filterable variety table",
+    "target_url": "https://baagvaani.com/variety-strain",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "royal delicious / gala strain for hill orchards",
+    "cluster": "Varieties",
+    "intent": "Commercial",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Unverified",
+    "recommended_action": "Strain pages exist (169 hi/variety URLs); add comparison pages",
+    "target_url": "https://baagvaani.com/variety-strain/royal-delicious",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "apple colour improvement without losing storage life",
+    "cluster": "Fruit quality",
+    "intent": "Informational",
+    "est_difficulty": "Low-Medium",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Unverified",
+    "recommended_action": "Existing blog; add Ethrel/colour tag hub",
+    "target_url": "https://baagvaani.com/blog/post/vibrant-red-built-to-last-6-ways-to-improve-apple-color-without-sacrificing-storage-life",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "captan waiting period apple",
+    "cluster": "Chemicals",
+    "intent": "Informational",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium-High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Product/label pages",
+    "recommended_action": "Chemical pages: add PHI/waiting period summary as on-page Q&A text",
+    "target_url": "https://baagvaani.com/chemicals/captan",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "hexaconazole dose per 200 litre apple",
+    "cluster": "Chemicals",
+    "intent": "Informational",
+    "est_difficulty": "Medium",
+    "opportunity": "Medium-High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Gov PDFs",
+    "recommended_action": "Dose-per-200L table on chemical pages",
+    "target_url": "https://baagvaani.com/chemicals/hexaconazole",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "apple climate change himachal warming",
+    "cluster": "Climate",
+    "intent": "Informational",
+    "est_difficulty": "Medium (news-heavy)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "News",
+    "recommended_action": "Existing blog; link to weather/chill pages",
+    "target_url": "https://baagvaani.com/blog/post/the-future-of-himachals-apple-industry-adapting-to-a-warming-climate",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "apple orchard app india spray advisory (Orchardly alternative)",
+    "cluster": "Brand/Comparison",
+    "intent": "Commercial",
+    "est_difficulty": "Medium (Orchardly, nurture.farm, Adani FarmPik)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "App store, startup press",
+    "recommended_action": "Optimise /app page: features, screenshots, Hindi copy, SoftwareApplication schema",
+    "target_url": "https://baagvaani.com/app",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "seb ka bagan spray schedule (Hinglish)",
+    "cluster": "Hindi",
+    "intent": "Informational",
+    "est_difficulty": "Unknown: Hinglish query returned irrelevant results (medical sprays), so intent mismatch",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "None",
+    "recommended_action": "Use Devanagari target instead: सेब स्प्रे शेड्यूल",
+    "target_url": "https://baagvaani.com/hi/spray-schedule",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "सेब स्प्रे शेड्यूल हिमाचल",
+    "cluster": "Hindi",
+    "intent": "Informational",
+    "est_difficulty": "Medium (gov portal, krishak sites)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Gov PDFs",
+    "recommended_action": "Hindi spray schedule page, hreflang with EN",
+    "target_url": "https://baagvaani.com/hi",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "सेब की बीमारियां और इलाज",
+    "cluster": "Hindi",
+    "intent": "Informational",
+    "est_difficulty": "Unverified (not searched)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Unverified",
+    "recommended_action": "Hindi disease pages exist (46); verify indexation, titles",
+    "target_url": "https://baagvaani.com/hi/diseases",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "सेब के लिए रूटस्टॉक / बौना रूटस्टॉक",
+    "cluster": "Hindi",
+    "intent": "Informational",
+    "est_difficulty": "Unverified (not searched)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Unverified",
+    "recommended_action": "Hindi rootstock hub (134 hi URLs exist)",
+    "target_url": "https://baagvaani.com/hi/rootstock",
+    "data_source": "WebSearch"
+   },
+   {
+    "keyword": "apricot / plum / kiwi variety rootstock Himalayan",
+    "cluster": "Other fruits",
+    "intent": "Informational",
+    "est_difficulty": "Low-Medium",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unknown (no GSC)",
+    "serp_features": "Unverified",
+    "recommended_action": "Fruit hubs exist /fruits/*; add per-fruit spray schedule pages",
+    "target_url": "https://baagvaani.com/fruits",
+    "data_source": "WebSearch"
+   }
+  ]
+ },
+ "paa_and_questions": {
+  "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+  "items": [
+   {
+    "question": "When should I spray apple trees in Himachal?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "Awareness",
+    "answered_on_site": "Partly (/spray-schedule)",
+    "target_url": "/spray-schedule",
+    "serp_format": "Gov PDF / list"
+   },
+   {
+    "question": "What to do if it rains within 12 hours of spraying?",
+    "source_type": "autocomplete_or_forum",
+    "intent": "Informational",
+    "funnel_stage": "Consideration",
+    "answered_on_site": "Unknown",
+    "target_url": "/spray-schedule",
+    "serp_format": "Paragraph (HP schedule: repeat within 7 days)"
+   },
+   {
+    "question": "Which fungicide is best for apple scab at green tip?",
+    "source_type": "inferred_question",
+    "intent": "Commercial",
+    "funnel_stage": "Consideration",
+    "answered_on_site": "Partly (chemical pages)",
+    "target_url": "/diseases",
+    "serp_format": "List (captan, dodine, ziram, fluxapyroxad+difenoconazole per HP sources)"
+   },
+   {
+    "question": "What causes early leaf fall in apple in August?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "Awareness",
+    "answered_on_site": "Yes (blog)",
+    "target_url": "/blog/post/why-himachals-apple-orchards-are-stripping-naked-every-augustand-why-everyone-is-blind-to-the-solution",
+    "serp_format": "Paragraph"
+   },
+   {
+    "question": "Is M9 or MM106 better for Himalayan orchards?",
+    "source_type": "inferred_question",
+    "intent": "Commercial",
+    "funnel_stage": "Consideration",
+    "answered_on_site": "Partly",
+    "target_url": "/rootstock",
+    "serp_format": "Table"
+   },
+   {
+    "question": "How many chilling hours does Anna apple need?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "Awareness",
+    "answered_on_site": "Unknown",
+    "target_url": "/variety-strain",
+    "serp_format": "Snippet (about 300 hrs reported)"
+   },
+   {
+    "question": "How many days after spraying can I harvest (waiting period)?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "Decision",
+    "answered_on_site": "Partly (chemical pages)",
+    "target_url": "/chemicals",
+    "serp_format": "Table"
+   },
+   {
+    "question": "How to control woolly apple aphid?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "Awareness",
+    "answered_on_site": "Unknown",
+    "target_url": "/diseases",
+    "serp_format": "List"
+   },
+   {
+    "question": "How to clear fallen leaves / urea 5% for scab inoculum?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "Consideration",
+    "answered_on_site": "Unknown",
+    "target_url": "/diseases",
+    "serp_format": "List (HP schedule)"
+   },
+   {
+    "question": "How to improve apple colour before harvest?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "Consideration",
+    "answered_on_site": "Yes (blog)",
+    "target_url": "/blog/post/vibrant-red-built-to-last-6-ways-to-improve-apple-color-without-sacrificing-storage-life",
+    "serp_format": "List"
+   },
+   {
+    "question": "Seb me kaunsi dawai kab dalen? (Hinglish)",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "Awareness",
+    "answered_on_site": "Unknown",
+    "target_url": "/hi/spray-schedule",
+    "serp_format": "Unknown"
+   },
+   {
+    "question": "सेब में स्कैब की दवा कौन सी है?",
+    "source_type": "inferred_question",
+    "intent": "Commercial",
+    "funnel_stage": "Consideration",
+    "answered_on_site": "Unknown",
+    "target_url": "/hi/diseases",
+    "serp_format": "Unknown"
+   },
+   {
+    "question": "Can apples grow in Kangra / low hills?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "Awareness",
+    "answered_on_site": "Unknown",
+    "target_url": "/variety-strain",
+    "serp_format": "News (Tribune)"
+   }
+  ]
+ },
+ "competitor_comparison": {
+  "selection_method": "Organic results on spray schedule, rootstock and app queries (WebSearch, 2026-12-06)",
+  "competitors": [
+   {
+    "name": "HP Dept of Horticulture eUdyan (eudyan.hp.gov.in)",
+    "role": "Authoritative gov source",
+    "landing_pages": "Single spray-schedule portal page + yearly PDFs",
+    "depth": "Stage x chemical x dose per 200 L tables; weather caveats",
+    "proof": "Official; jointly with YSPUHF Nauni",
+    "schema": "Unknown (PDFs, not verified)",
+    "tools": "None interactive; PDFs only",
+    "pricing": "Free"
+   },
+   {
+    "name": "Orchardly (Kashmir)",
+    "role": "Apple advisory app startup",
+    "landing_pages": "App/marketing site",
+    "depth": "Spray advisories, weather spray windows, mandi price alerts (per press)",
+    "proof": "Press (YourStory 2026, FreshPlaza), fyllo partnership",
+    "schema": "Not verified",
+    "tools": "Mobile app, IoT",
+    "pricing": "Not verified"
+   },
+   {
+    "name": "global-agriculture.com / Krishak Jagat",
+    "role": "Agri news aggregators republishing yearly schedule",
+    "landing_pages": "Annual articles 2024/2025",
+    "depth": "Republished HP schedule text",
+    "proof": "Cites dept/Nauni",
+    "schema": "Not verified",
+    "tools": "None",
+    "pricing": "Free"
+   }
+  ],
+  "baagvaani_vs": "Baagvaani advantages: altitude-band filter, bilingual, per-stage and per-chemical DB, app. Gaps: duplicate titles across filter URLs, no year-stamped schedule, thin source citation (unverified), no visible per-article authorship checked."
+ },
+ "content_gaps": [
+  {
+   "topic": "Year-stamped HP spray schedule 2026/27 with source citations",
+   "gap_type": "Missing/freshness",
+   "funnel_stage": "Consideration",
+   "why_it_matters": "Gov PDFs rank; a readable HTML version with band filter is a differentiator",
+   "recommended_format": "Static HTML page + table + PDF link",
+   "priority": "High",
+   "effort": "Low"
+  },
+  {
+   "topic": "Altitude-band landing pages (clean URLs, unique titles)",
+   "gap_type": "Technical/content",
+   "funnel_stage": "Awareness",
+   "why_it_matters": "Filter URLs share one title (duplicate titles in crawl) so they cannot rank separately",
+   "recommended_format": "Separate canonical pages per band",
+   "priority": "High",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Leaf fall / Marssonina hub",
+   "gap_type": "Topical depth",
+   "funnel_stage": "Awareness",
+   "why_it_matters": "Two strong blog posts exist but no consolidating disease page; India-specific results thin",
+   "recommended_format": "Pillar page + FAQ",
+   "priority": "High",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Rootstock comparison (M9 vs MM106 vs M793 vs local)",
+   "gap_type": "Comparison",
+   "funnel_stage": "Consideration",
+   "why_it_matters": "Commercial-intent, journals dominate; 134 Hindi rootstock URLs unused as hubs",
+   "recommended_format": "Comparison table",
+   "priority": "High",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Low-chill and climate-adaptation varieties",
+   "gap_type": "Missing",
+   "funnel_stage": "Awareness",
+   "why_it_matters": "Growing interest; Tribune/theses only",
+   "recommended_format": "Guide + filterable table",
+   "priority": "Medium",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Pest pages (woolly aphid, mites, root borer)",
+   "gap_type": "Missing",
+   "funnel_stage": "Awareness",
+   "why_it_matters": "Site covers diseases/chemicals; pests only via chemicals",
+   "recommended_format": "Pest pages",
+   "priority": "Medium",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Waiting period / dose-per-200L FAQ on chemical pages",
+   "gap_type": "Enhancement",
+   "funnel_stage": "Decision",
+   "why_it_matters": "High-intent safety queries",
+   "recommended_format": "FAQ + table",
+   "priority": "Medium",
+   "effort": "Low"
+  },
+  {
+   "topic": "Hindi Devanagari guides (spray, diseases, rootstock)",
+   "gap_type": "Language",
+   "funnel_stage": "Awareness",
+   "why_it_matters": "Hinglish queries return no relevant results; Devanagari is the real target",
+   "recommended_format": "Translate/native-edit core pages, hreflang",
+   "priority": "High",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Baagvaani vs apps (Orchardly) positioning",
+   "gap_type": "Brand",
+   "funnel_stage": "Decision",
+   "why_it_matters": "Comparison traffic and trust",
+   "recommended_format": "App page upgrade",
+   "priority": "Low",
+   "effort": "Low"
+  },
+  {
+   "topic": "Other fruits spray schedules (apricot, plum, kiwi)",
+   "gap_type": "Expansion",
+   "funnel_stage": "Awareness",
+   "why_it_matters": "Low competition; spray-schedule?fruit=apricot already exists but shares title",
+   "recommended_format": "Per-fruit pages",
+   "priority": "Medium",
+   "effort": "Medium"
+  }
+ ],
+ "ai_readiness": {
+  "summary": "Technically open and server-rendered; authority and brand signals weak.",
+  "score": 68,
+  "citability_score": 66,
+  "agentic_fraction": "Not measured (PSI quota)",
+  "llms_txt": "Present",
+  "crawlers": {
+   "OAI-SearchBot": "allowed",
+   "Claude-SearchBot": "allowed",
+   "PerplexityBot": "allowed",
+   "GPTBot": "allowed",
+   "ClaudeBot": "allowed",
+   "Google-Extended": "allowed",
+   "CCBot": "allowed",
+   "Applebot-Extended": "allowed"
+  }
+ },
+ "assistant_visibility": {
+  "source": "Search & Entity Grounding Check (WebSearch Proxy)",
+  "queries_run": 6,
+  "appeared": 0,
+  "recheck_date": "2027-01-05",
+  "note": "point-in-time; varies by model, session, location"
+ },
+ "offsite_entity": {
+  "play_store": "not found",
+  "social_profiles": "none linked or found",
+  "wikipedia_wikidata": "not found",
+  "sameAs_in_schema": false,
+  "fact_contradictions": []
+ },
+ "fix_kit": {
+  "fixes_dir": "fixes/",
+  "unconfirmed_facts": [
+   "TO CONFIRM: Organization sameAs URLs",
+   "TO CONFIRM: Play Store URL, price, rating, downloads",
+   "TO CONFIRM: agronomist reviewer name and credential",
+   "TO CONFIRM: founder Person details",
+   "TO CONFIRM: datePublished for reference pages"
+  ],
+  "files": [
+   {
+    "filename": "01-organization-schema.jsonld",
+    "type": "jsonld",
+    "title": "01-organization-schema.jsonld",
+    "target": "see README",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "02-page-schema-app.jsonld",
+    "type": "jsonld",
+    "title": "02-page-schema-app.jsonld",
+    "target": "see README",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "02-page-schema-blogposting-publisher.jsonld",
+    "type": "jsonld",
+    "title": "02-page-schema-blogposting-publisher.jsonld",
+    "target": "see README",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "02-page-schema-entity-article.jsonld",
+    "type": "jsonld",
+    "title": "02-page-schema-entity-article.jsonld",
+    "target": "see README",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "02-page-schema-spray-schedule.jsonld",
+    "type": "jsonld",
+    "title": "02-page-schema-spray-schedule.jsonld",
+    "target": "see README",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "03-llms.txt",
+    "type": "txt",
+    "title": "03-llms.txt",
+    "target": "see README",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "04-titles-and-descriptions.csv",
+    "type": "csv",
+    "title": "04-titles-and-descriptions.csv",
+    "target": "see README",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "05-copy-and-offsite.md",
+    "type": "md",
+    "title": "05-copy-and-offsite.md",
+    "target": "see README",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   }
+  ]
+ },
+ "supplementary": {
+  "backlinks": {
+   "status": "Insufficient data",
+   "common_crawl": "Not in cc-main-2026-sep-oct-nov graph"
+  },
+  "sxo": {
+   "gap_score": 59
+  },
+  "visual_mobile": {
+   "summary": "Clear fold, no overflow; desktop links under 24px; placeholder on mobile disease pages"
+  }
+ },
+ "limitations": [
+  "Crawl capped at 300 of 844 sitemap URLs",
+  "No GSC/GA4/CrUX/PSI; CWV unmeasured",
+  "Lighthouse blocked by hcdn 403 for headless Chrome",
+  "No paid keyword or backlink data"
+ ],
+ "recheck": {
+  "target_date": "2027-01-05",
+  "checks": [
+   "URL Inspection live test",
+   "www 301",
+   "Re-run 6 grounding queries",
+   "Rich Results Test",
+   "PSI mobile",
+   "Re-crawl"
+  ]
+ },
+ "action_plan": {
+  "phases": [
+   {
+    "name": "Phase 1: Critical Fixes",
+    "timeframe": "Week 1",
+    "items": [
+     "Confirm Googlebot fetch via Search Console",
+     "301 www to apex",
+     "Remove HowTo",
+     "Fix flyspeck link",
+     "Fill empty chemical data"
+    ]
+   },
+   {
+    "name": "Phase 2: High-Impact Improvements",
+    "timeframe": "Weeks 2-3",
+    "items": [
+     "Hero WebP + preload",
+     "Template descriptions",
+     "Alt text",
+     "Cacheable public HTML"
+    ]
+   },
+   {
+    "name": "Phase 3: Content & Authority",
+    "timeframe": "Month 2",
+    "items": [
+     "Named expert reviewer + sources",
+     "Year-stamped spray schedule",
+     "Clean altitude-band URLs",
+     "Entity profiles + sameAs",
+     "Content hubs",
+     "First links"
+    ]
+   },
+   {
+    "name": "Phase 4: Monitoring & Iteration",
+    "timeframe": "Ongoing",
+    "items": [
+     "30-day recheck 2027-01-05",
+     "Search Console indexing and queries"
+    ]
+   }
+  ]
+ },
+ "artifacts": {
+  "findings_dir": "findings/",
+  "screenshots_dir": "screenshots/",
+  "fixes_dir": "fixes/"
+ }
+}

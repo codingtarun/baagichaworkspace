@@ -1,0 +1,16 @@
+{
+  "area": "Schema / Structured Data",
+  "score": 68,
+  "detected": {"home":["WebSite","Organization"],"about":["AboutPage","Organization","BreadcrumbList"],"app":["MobileApplication","BreadcrumbList"],"blog":["BlogPosting","BreadcrumbList"],"entity_pages":["Article","BreadcrumbList"],"fruits":["BreadcrumbList"],"spray_schedule":["HowTo","BreadcrumbList"],"weather":[]},
+  "findings": [
+    {"priority":"high","issue":"HowTo on /spray-schedule is deprecated and 9/15 steps have empty text","fix":"remove; use WebPage"},
+    {"priority":"medium","issue":"Hindi BlogPosting wordCount=33 wrong; empty keywords string"},
+    {"priority":"medium","issue":"publisher Organization lacks logo, name differs on hi; use @id reference"},
+    {"priority":"medium","issue":"Organization has no sameAs"},
+    {"priority":"low","issue":"Article on entity pages lacks image/datePublished; author is Organization"},
+    {"priority":"low","issue":"WebSite inLanguage single value on bilingual site"},
+    {"priority":"info","issue":"No FAQPage present; BreadcrumbList valid across templates"}
+  ],
+  "unconfirmed_facts": ["Organization sameAs URLs","founder/founding date/address/phone","Play Store URL, price, rating, review count, download count, version","Author bio/jobTitle/sameAs","entity page datePublished"],
+  "fix_files": ["fixes/01-organization-schema.jsonld","fixes/02-page-schema-spray-schedule.jsonld","fixes/02-page-schema-blogposting-publisher.jsonld","fixes/02-page-schema-app.jsonld","fixes/02-page-schema-entity-article.jsonld"]
+}

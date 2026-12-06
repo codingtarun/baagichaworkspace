@@ -1,0 +1,19 @@
+{
+ "category":"Performance",
+ "data_type":"lab/static inspection; no field data (no CrUX/PSI key); Lighthouse local run got HTTP 403",
+ "performance_score":72,
+ "images_score":58,
+ "cwv":{"LCP":"unmeasured","INP":"unmeasured (low risk: 2.7KB JS)","CLS":"unmeasured (minor risk: 4 blog body images lack dimensions)"},
+ "ttfb_s":{"home":0.41,"disease":0.20,"rootstock":0.23,"blog":0.28,"hi":0.39},
+ "findings":[
+ {"id":1,"severity":"high","title":"Home/Hindi LCP hero is 211KB PNG, not preloaded","evidence":"/images/hero-main.png 211544 B; hero-main.webp 404","recommendation":"AVIF/WebP srcset + preload with imagesrcset","effort":"S","verify_check":"hero <60KB mobile; LCP via PSI"},
+ {"id":2,"severity":"high","title":"Blog hero 616KB JPEG, original in srcset","evidence":"/uploads/media/112/...jpg 616120 B","recommendation":"WebP/AVIF conversions, cap original at 1200w","effort":"S","verify_check":"hero <120KB"},
+ {"id":3,"severity":"high","title":"HTML no-store + session cookie on public pages","evidence":"Cache-Control no-store; x-hcdn-cache-status DYNAMIC; preload_check bfcache blocked","recommendation":"s-maxage/stale-while-revalidate for anonymous GETs; no session cookie on public pages","effort":"M","verify_check":"x-hcdn-cache-status HIT; bfcache eligible"},
+ {"id":4,"severity":"medium","title":"Disease/rootstock eager image is placeholder","evidence":"placeholder-large.webp loading=eager","recommendation":"Real photos or no placeholder as main image","effort":"M","verify_check":"LCP element in DevTools"},
+ {"id":5,"severity":"medium","title":"Fonts not preloaded; icon font display:block","evidence":"app.css @font-face","recommendation":"Preload latin 400/600 woff2; swap icon font or inline SVG","effort":"S","verify_check":"font fetch starts early"},
+ {"id":6,"severity":"medium","title":"Blog body images without width/height","evidence":"4 lazy imgs","recommendation":"Add dimensions/aspect-ratio","effort":"S","verify_check":"lab CLS <0.1"},
+ {"id":7,"severity":"low","title":"No Speculation Rules","evidence":"preload_check","recommendation":"Add prefetch/prerender rules","effort":"S","verify_check":"DevTools speculative loads"},
+ {"id":8,"severity":"low","title":"Assets 7-day cache, not immutable","evidence":"max-age=604800","recommendation":"1y immutable on versioned URLs","effort":"S","verify_check":"header check"},
+ {"id":9,"severity":"low","title":"ga.js sync script","evidence":"script without defer","recommendation":"defer","effort":"S","verify_check":"waterfall"}
+ ]
+}

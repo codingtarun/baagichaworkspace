@@ -1,0 +1,7 @@
+{"site":"https://baagvaani.com","date":"2026-12-06","ai_readiness_score":68,"citability_score":66,
+"dimensions":{"citability":66,"structural_readability":78,"multi_modal":55,"authority_brand":45,"technical_accessibility":90},
+"crawlers":{"OAI-SearchBot":"allowed","Claude-SearchBot":"allowed","PerplexityBot":"allowed","GPTBot":"allowed","ClaudeBot":"allowed","Google-Extended":"allowed","CCBot":"allowed","Applebot-Extended":"allowed"},
+"llms_txt":"present, well-formed","rsl":"absent","ssr":true,
+"assistant_visibility":{"source":"Search & Entity Grounding Check (WebSearch Proxy)","queries_run":6,"appeared":0,"recheck_date":"2027-01-05","note":"point-in-time; varies by model, session, location"},
+"offsite_entity":{"play_store":"not found","social_profiles":"none linked or found","wikipedia_wikidata":"not found","sameAs_in_schema":false,"fact_contradictions":[]},
+"findings":["No sameAs/founder/app schema","No Play Store listing found","Brand not recognized in 6 searches; name confused with Gramvaani/Bhagwaanji","Pages lack visible sources/reviewer/dateModified","Few question headings/direct answer blocks","/disease/<slug> 404 (real path /diseases/<slug>)","Filter URLs duplicate titles"]}

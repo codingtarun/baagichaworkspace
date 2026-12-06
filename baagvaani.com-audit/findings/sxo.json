@@ -1,0 +1,7 @@
+{"sxo_gap_score":59,"mismatch":{"overall":"MEDIUM","spray_schedule":"ALIGNED","disease_page":"ALIGNED-MEDIUM","rootstock":"MEDIUM"},
+"serp_consensus":{"spray_schedule":{"type":"government PDF/reference","confidence":70},"disease":{"type":"educational guide","confidence":60},"rootstock":{"type":"foreign extension guide","confidence":80}},
+"dimensions":{"page_type":12,"depth":9,"ux":9,"schema":9,"media":8,"authority":7,"freshness":5},
+"personas":{"smallholder_phone":61,"progressive_orchardist":63,"agri_input_dealer":48},
+"question_signals":{"label":"Question-mining fallback (live Google PAA box hidden in WebSearch)","questions":["When to spray for scab at green tip?","Which fungicide at pink bud?","Repeat spray if rain within 12 hours?","M9 or MM106 for hills?","Is M9 suitable for replanting?"]},
+"top_actions":["Add schedule year, source citations and updated date","Canonicalise or uniquely title ?band/?stage/?fruit URLs","Expand scab page and add FAQPage schema","Rootstock decision table for Himalayan sites","Dealer-facing dose per 200 L table","Fix /diseases/flyspeck 404 and image alts"],
+"searches_run":5}

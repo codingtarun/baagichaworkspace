@@ -1,0 +1,23 @@
+# Baagvaani: search engines and AI crawlers are welcome on the public site.
+# Panels and account pages are private; they also send "X-Robots-Tag: noindex".
+
+User-agent: *
+Disallow: /admin
+Disallow: /vendor/
+Disallow: /users
+Disallow: /login
+Disallow: /logout
+Disallow: /register
+Disallow: /password/
+Disallow: /sell/apply
+Disallow: /sell/application
+Disallow: /cart
+Disallow: /checkout
+Disallow: /hi/login
+Disallow: /hi/register
+Disallow: /hi/password/
+Disallow: /hi/cart
+Disallow: /hi/checkout
+Allow: /
+
+Sitemap: https://baagvaani.com/sitemap.xml

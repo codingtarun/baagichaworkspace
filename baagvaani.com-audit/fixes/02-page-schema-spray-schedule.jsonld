@@ -1,0 +1,10 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://baagvaani.com/spray-schedule#webpage",
+  "name": "Apple spray schedule",
+  "url": "https://baagvaani.com/spray-schedule",
+  "inLanguage": "en-IN",
+  "isPartOf": { "@id": "https://baagvaani.com/#website" },
+  "publisher": { "@id": "https://baagvaani.com/#organization" }
+}

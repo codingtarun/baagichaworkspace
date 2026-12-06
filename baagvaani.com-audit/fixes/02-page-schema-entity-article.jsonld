@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Abamectin 1.9% EC",
+  "description": "Abamectin is a natural fermentation product effective against mites, leafminers, and various chewing insects. Has translaminar activity.",
+  "inLanguage": "en-IN",
+  "dateModified": "2026-11-21T11:49:54+00:00",
+  "about": { "@type": "Thing", "name": "Abamectin", "alternateName": ["अबामेक्टिन", "Abamectin 1.9%"] },
+  "author": { "@id": "https://baagvaani.com/#organization" },
+  "publisher": { "@id": "https://baagvaani.com/#organization" },
+  "mainEntityOfPage": "https://baagvaani.com/chemicals/abamectin"
+}

@@ -1,0 +1,112 @@
+{
+ "scores": {
+  "technical_seo": 82,
+  "on_page_seo": 84
+ },
+ "findings": [
+  {
+   "title": "Parameter URLs crawlable, 66 of 300 crawled pages",
+   "severity": "Medium",
+   "evidence": "Homepage ?band=&stage= and /spray-schedule?band=|?fruit= return 200 with canonical to parent and index,follow. Duplicate titles/H1s in crawl. Not in sitemap (844 URLs, 1 contains '?' char only incidentally).",
+   "recommendation": "Canonicals handle indexing, but crawl budget is wasted and homepage-variant pages carry the flyspeck 404 link. Disallow /*?band= /*?stage= /*?fruit= in robots.txt or make the selectors POST/JS-only; keep canonical.",
+   "effort": "S",
+   "verify_check": "curl param URL; check robots rule; crawl-summary pages with '?' = 0"
+  },
+  {
+   "title": "Broken link to /diseases/flyspeck (404)",
+   "severity": "Medium",
+   "evidence": "Only linked from ?band=*&stage=apple-pre-harvest homepage variants (3 sources: below_6000, 6000_8000, above_8000); /diseases/flyspeck returns 404.",
+   "recommendation": "Create the flyspeck disease page or fix the stage data link; add a 404 check to the deploy script.",
+   "effort": "S",
+   "verify_check": "curl -I /diseases/flyspeck = 200"
+  },
+  {
+   "title": "www host does not redirect to apex",
+   "severity": "High",
+   "evidence": "https://www.baagvaani.com/ returns 200 with no redirect (transport_check www-not-consolidated). Canonicals mitigate but the host is duplicated.",
+   "recommendation": "301 www -> https://baagvaani.com on the Hostinger/htaccess level.",
+   "effort": "S",
+   "verify_check": "curl -sI https://www.baagvaani.com/ -> 301"
+  },
+  {
+   "title": "Cache-Control no-store on public HTML, plus session cookie on every page",
+   "severity": "Medium",
+   "evidence": "Cache-Control: no-store, no-cache, must-revalidate; Expires 1981; Set-Cookie baagicha_session on homepage; x-hcdn-cache-status DYNAMIC. Server time 0.28s upstream.",
+   "recommendation": "Send a session cookie and no-store only on logged-in/private routes. For anonymous HTML use Cache-Control: public, max-age=300, s-maxage=3600 so hcdn caches; improves TTFB/LCP.",
+   "effort": "M",
+   "verify_check": "curl -sI / shows cacheable, no Set-Cookie for anonymous"
+  },
+  {
+   "title": "HSTS missing includeSubDomains/preload",
+   "severity": "Low",
+   "evidence": "Strict-Transport-Security: max-age=31536000. Transport check also reports multiple CSP policies (only first graded) and no Permissions-Policy.",
+   "recommendation": "Add includeSubDomains; preload only after confirming all subdomains (e.g. test.) are HTTPS. Merge CSP into one header; add Permissions-Policy. Also remove X-Powered-By: PHP/8.5.13.",
+   "effort": "S",
+   "verify_check": "transport_check.py findings"
+  },
+  {
+   "title": "Title length issues on templates",
+   "severity": "Medium",
+   "evidence": "Disease page and blog post titles 68 chars (truncated in SERP); /rootstock title 22 chars ('Rootstocks \u2014 Baagvaani') and description 58 chars.",
+   "recommendation": "Shorten the disease/blog title pattern (drop suffix when over 60); expand listing titles/descriptions with keyword context.",
+   "effort": "S",
+   "verify_check": "page_checks title-too-long/short = 0"
+  },
+  {
+   "title": "Duplicate meta descriptions on variety-strain and similar pages",
+   "severity": "Medium",
+   "evidence": "crawl-summary: variety-strain/anna, dorsett-golden, fuji... share one generic listing description.",
+   "recommendation": "Generate unique descriptions per entity (variety traits, altitude, chilling hours).",
+   "effort": "M",
+   "verify_check": "crawl duplicate_descriptions empty"
+  },
+  {
+   "title": "Thin blog category/tag pages",
+   "severity": "Low",
+   "evidence": "blog/category/* and blog/tag/* under 300 words.",
+   "recommendation": "Add intro text or noindex low-count tags; keep out of the sitemap if noindexed.",
+   "effort": "S",
+   "verify_check": "thin_pages_under_300w"
+  },
+  {
+   "title": "Images without dimensions",
+   "severity": "Low",
+   "evidence": "Homepage 1/25 (home-orchard-grower-large.webp), blog post 3/11 lack width/height: CLS risk.",
+   "recommendation": "Add width/height attributes to all content images.",
+   "effort": "S",
+   "verify_check": "page_checks images-missing-dimensions"
+  },
+  {
+   "title": "publication_date 2010-12-21 is an extraction artifact",
+   "severity": "Info",
+   "evidence": "No datePublished in homepage HTML (0 matches, no '2010' string). The extractor parsed the text '21 Dec - 10 Mar' (dormancy stage dates).",
+   "recommendation": "No site fix needed; optionally add datePublished/dateModified to Article JSON-LD (disease pages have Article).",
+   "effort": "S",
+   "verify_check": "n/a"
+  },
+  {
+   "title": "IndexNow not implemented",
+   "severity": "Low",
+   "evidence": "/indexnow.txt 404; no key file found. Google ignores IndexNow, benefit is Bing/Yandex/Naver.",
+   "recommendation": "Optional: add key file and ping on publish via existing cron-run.php.",
+   "effort": "M",
+   "verify_check": "key file 200"
+  },
+  {
+   "title": "Hreflang, canonicals, robots and noindex are correct",
+   "severity": "Info",
+   "evidence": "en/hi/x-default reciprocal on home, disease, chemical, blog, rootstock, /hi pages; self canonicals; sitemap has 844 URLs with 2532 xhtml:link alternates; /login and /admin send X-Robots-Tag noindex,nofollow; http->https single 301; TLS 1.3, cert valid 67 days (Let's Encrypt, renew auto); viewport set; SSR HTML; JSON-LD Article/BreadcrumbList/WebSite/Organization valid. Home hreflang hi = /hi (no slash) consistent.",
+   "recommendation": "Keep. Note: crawl truncated at 300/844 pages, so unverified for remaining 544.",
+   "effort": "-",
+   "verify_check": "-"
+  },
+  {
+   "title": "Sitemap valid; crawl budget fine overall",
+   "severity": "Info",
+   "evidence": "sitemap.xml 200 valid urlset declared in robots.txt; common fallbacks 404 as expected.",
+   "recommendation": "None.",
+   "effort": "-",
+   "verify_check": "-"
+  }
+ ]
+}

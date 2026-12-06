@@ -1,0 +1,19 @@
+{
+  "source": "local-mobile",
+  "requested_url": "https://baagvaani.com/",
+  "final_url": "https://baagvaani.com/",
+  "lighthouse_version": "13.5.0",
+  "fetch_time": "2026-12-06T02:45:34.007Z",
+  "form_factor": "mobile",
+  "host_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "fraction": {
+    "available": false
+  },
+  "error": "ERRORED_DOCUMENT_REQUEST: Lighthouse was unable to reliably load the page you requested. Make sure you are testing the correct URL and that the server is properly responding to all requests. (Status code: 403)",
+  "categories": {
+    "performance": {
+      "title": "Performance",
+      "score": null
+    }
+  }
+}

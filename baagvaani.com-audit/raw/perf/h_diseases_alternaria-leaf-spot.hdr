@@ -1,0 +1,26 @@
+HTTP/1.1 200 OK
+Date: Sun, 06 Dec 2026 02:45:56 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Powered-By: PHP/8.5.13
+set-cookie: baagicha_session=a49341c7203bc3220a59c4f262202df1; path=/; secure; HttpOnly; SameSite=Lax
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Content-Security-Policy: default-src 'self'; script-src 'self' https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://*.google.co.in; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://*.google.co.in; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+Strict-Transport-Security: max-age=31536000
+Content-Encoding: br
+platform: hostinger
+panel: hpanel
+Content-Security-Policy: upgrade-insecure-requests
+Vary: Accept-Encoding
+Server: hcdn
+alt-svc: h3=":443"; ma=86400
+x-hcdn-request-id: 2729ebc6b81a07119cf4197bf05203dd-mum-edge14
+x-hcdn-cache-status: DYNAMIC
+x-hcdn-upstream-rt: 0.024
+

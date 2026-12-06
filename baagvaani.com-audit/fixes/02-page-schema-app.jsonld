@@ -1,0 +1,10 @@
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Baagvaani",
+  "operatingSystem": "Android",
+  "applicationCategory": "LifestyleApplication",
+  "url": "https://baagvaani.com/app",
+  "inLanguage": ["en-IN", "hi-IN"],
+  "publisher": { "@id": "https://baagvaani.com/#organization" }
+}

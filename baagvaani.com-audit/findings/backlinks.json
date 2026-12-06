@@ -1,0 +1,8 @@
+{"domain":"baagvaani.com","date":"2026-12-06","tier":0,"health_score":null,"health_score_status":"INSUFFICIENT DATA",
+"sources":{"commoncrawl":{"confidence":0.50,"release":"cc-main-2026-sep-oct-nov","in_crawl":false,"in_rankings":false,"pagerank":null,"harmonic_centrality":null},
+"moz":"unavailable (no key)","bing":"unavailable (no key)","dataforseo":"not passed by orchestrator","verify":"no known backlinks supplied"},
+"scored_factors":[],"skipped_factors":["referring domains","quality distribution","anchor text","toxic ratio","link velocity","follow/nofollow","geo"],
+"findings":[{"priority":"High","issue":"No measurable backlink footprint in Common Crawl web graph (domain absent from crawl and rankings)"},
+{"priority":"Medium","issue":"No Moz/Bing/DataForSEO data; DA/PA, referring domains, spam score not assessed"},
+{"priority":"Medium","issue":"Register baagvaani.com in Bing Webmaster Tools and Google Search Console (free) to get real link data"}],
+"interpretation":"Absence from CC graph suggests very low link authority or recent site/crawl gap; it does not prove zero backlinks."}
